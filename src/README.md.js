@@ -1,6 +1,7 @@
-import { describe, it } from 'node:test'
+import { describe, it, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { DocsParser } from '@nan0web/test'
+import '@nan0web/test/jsdom'
 import DBFS from '@nan0web/db-fs'
 
 import { toSvg, toElement } from './index.js'
@@ -17,8 +18,8 @@ describe('@nan0web/icons', () => {
 
 	it('How to render SVG element?', () => {
 		const el = toElement(BsStar)
-		assert.equal(el.tag, 'svg')
-		assert.equal(el.attr.viewBox, '0 0 16 16')
+		assert.equal(el.localName, 'svg')
+		assert.equal(el.getAttribute('viewBox'), '0 0 16 16')
 	})
 
 	it('How to use with custom sets?', () => {
@@ -43,4 +44,4 @@ describe('@nan0web/icons', () => {
 	})
 })
 
-export const markdown = DocsParser.decode(describe)
+export const markdown = new DocsParser().decode(describe)
