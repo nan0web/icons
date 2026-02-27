@@ -1,0 +1,10 @@
+# llimo chat
+chat/
+me.md
+
+# dist
+.datasets/
+
+# npm
+node_modules/
+package-lock.json
