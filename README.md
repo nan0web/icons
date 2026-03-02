@@ -1,97 +1,84 @@
 # @nan0web/icons
 
+🇺🇦 [Українська](./docs/uk/README.md)
+
+Framework-agnostic SVG icons from react-icons sets — zero React dependency at runtime.
+
 <!-- %PACKAGE_STATUS% -->
 
-Framework-agnostic SVG icons from react-icons sets — zero React dependency.
-High performance, small footprint, and multiple adapters for every platform.
+## Description
 
-Features:
-- **Zero Dependencies** — pure JS logic for core SVG rendering.
-- **Framework Neutral** — use with React, Lit, Vanilla JS, or even in CLI.
-- **Huge Icon Choice** — 12,000+ icons from popular sets (BS, FA, MD, HI, etc.).
-- **Build-time Optimization** — no heavy icon packages in your runtime.
-- **Typed** — full JSDoc and TypeScript support.
+The `@nan0web/icons` package provides a lightweight, universal way to use popular icon sets (like Bootstrap, FontAwesome, Material Design) in any environment (Browser, Node.js, CLI, Lit, React).
+
+It works by extracting icon data at build time, allowing you to render icons as pure SVG strings or DOM elements without bundling heavy React libraries.
 
 ## Installation
 
-How to install?
+How to install with npm?
 ```bash
 npm install @nan0web/icons
 ```
 
-## Quick Start: Vanilla JS
+How to install with pnpm?
+```bash
+pnpm add @nan0web/icons
+```
 
-Most simple way to use icons is using the `toSvg` function.
+## Usage
+
+### SVG Strings
+
+Perfect for server-side rendering or template literals.
 
 How to render icon as SVG string?
 ```js
 import { toSvg } from '@nan0web/icons'
 import { BsBank2 } from '@nan0web/icons/bs'
-const svg = toSvg(BsBank2, { size: 24, color: 'royalblue' })
-console.info(svg.slice(0, 80) + '...')
-// → <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="royalblue" ...
+const svg = toSvg(BsBank2, { size: 24, class: 'text-primary' })
+console.info(svg.startsWith('<svg')) // true
+console.info(svg.includes('width="24"')) // true
+console.info(svg.includes('class="text-primary"')) // true
 ```
-## CLI / Terminal
+### DOM Elements
 
-Provide visual cues in terminal using Unicode approximations.
+Create real SVG elements for direct DOM manipulation.
+
+How to render icon as DOM element?
+```js
+import { toElement } from '@nan0web/icons'
+import { BsStar } from '@nan0web/icons/bs'
+const el = toElement(BsStar)
+console.info(el.localName) // svg
+console.info(el.getAttribute('viewBox')) // 0 0 16 16
+```
+### Custom Icon Sets
+
+You can use your own icon sets or included ones like Industrial Bank.
+
+How to use with custom or specific sets?
+```js
+import { toSvg } from '@nan0web/icons'
+import { IbLogo } from '@nan0web/icons/ib'
+const svg = toSvg(IbLogo, { size: 32 })
+console.info(svg.includes('width="32"')) // true
+console.info(svg.includes('height="32"')) // true
+```
+### CLI Usage
+
+Use icons in your CLI tools with terminal-friendly characters.
 
 How to use icons in CLI?
 ```js
 import { iconChar } from '@nan0web/icons/adapters/cli'
 import { BsBank2 } from '@nan0web/icons/bs'
 const char = iconChar(BsBank2)
-console.info(char + ' Bank branch') // → 🏦 Bank branch
+console.info(char) // 🏦
+console.info(iconChar({ tag: 'svg' }, '●')) // ●
 ```
-## Adapters
+## Contributing
 
-/**
-@docs
-### Lit Adapter
-
-Use icons in Lit components with `html` template literal.
-
-```javascript
-import { icon } from '@nan0web/icons/adapters/lit'
-import { BsBank2 } from '@nan0web/icons/bs'
-
-// In your render() method:
-html`${icon(BsBank2, { size: 20 })} Branch`
-```
-
-How to use Lit adapter?
-```js
-// This is a documentation-only test as it requires lit runtime
-```
-### React Adapter
-
-Use icons as React components.
-
-```jsx
-import { Icon } from '@nan0web/icons/adapters/react'
-import { BsBank2 } from '@nan0web/icons/bs'
-
-function MyComponent() {
-  return <Icon data={BsBank2} size={24} color="red" />
-}
-```
-
-How to use React adapter?
-```js
-// Documentation-only
-```
-## Playground
-
-Explore all 12,000+ icons in the [Universal Icon Explorer](https://nan0web.github.io/icons/play/).
-
-How to explore icons locally?
-```bash
-git clone https://github.com/nan0web/icons.git
-cd icons
-npm install
-npm run dev
-```
+How to participate? – [see CONTRIBUTING.md]($pkgURL/blob/main/CONTRIBUTING.md)
 
 ## License
-MIT
 
-}
+ISC LICENSE – [see full text]($pkgURL/blob/main/LICENSE)

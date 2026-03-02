@@ -49,7 +49,7 @@
 		"framework-agnostic",
 		"cli"
 	],
-	"license": "MIT",
+	"license": "ISC",
 	"peerDependencies": {
 		"react": ">=17"
 	},
